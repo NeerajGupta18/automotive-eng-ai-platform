@@ -1,26 +1,65 @@
-# Automotive Engineering AI Platform
+<h1 align="center">🚗 Automotive Engineering AI Platform</h1>
+<p align="center"><em>An AI-assisted engineering platform for automotive software teams (AUTOSAR, ISO 26262, ISO/SAE 21434, UDS, ADAS, OTA) on one shared RAG core with citations, audit and human review, plus CarSaathi, a companion app for the people who drive the cars.</em></p>
 
-An AI-assisted engineering platform for automotive software teams, built on a shared
-**RAG core** (local vector store, pluggable LLM, citations, audit, human review) with
-one module per case study:
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Streamlit-engineering%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/RAG-BM25%20%2B%20vector-7C3AED?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/ChromaDB-vector%20store-FF6F00?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/React-CarSaathi%20PWA-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Capacitor-7%20Android-119EFF?style=for-the-badge&logo=capacitor&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/C99-AEB%20SIL-A8B9CC?style=for-the-badge&logo=c&logoColor=black" />
+  <img src="https://img.shields.io/badge/Tests-670%20pytest%20%2B%207%20Node-2ea44f?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Deploy-Render%20%7C%20Docker%20%7C%20Kubernetes-46E3B7?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/STATUS-PHASE%20D-2ea44f?style=for-the-badge" />
+</p>
 
-| # | Module | Status |
-|---|--------|--------|
-| 1 | **AUTOSAR HLD Document Analysis** | ✅ Implemented (Stage 1) |
-| 2 | **Functional Safety HARA & safety requirements** | ✅ Implemented (Stage 2) |
-| 3 | **Cybersecurity TARA** | ✅ Implemented (Stage 2) |
-| 4 | **UDS diagnostics & test generation** | ✅ Implemented (Stage 3) |
-| 5 | **Secure code debugging & review** | ✅ Implemented (Stage 4) |
-| 6 | **Vulnerability monitoring & OTA update security** | ✅ Implemented (Phase 2) |
-| 7 | **ADAS virtual validation (AEB, model- and software-in-the-loop)** | ✅ Implemented (Phase 4) |
-| 8 | **Release readiness, engineering agent and enterprise integration** | ✅ Implemented (Phase 5) |
-| 9 | **Field-issue investigator: agentic root-cause analysis of customer complaints** | ✅ Implemented (Phase 6, own case study) |
-| 10 | **CarSaathi: the car-owner app (garage, papers, reminders, family sharing; web, PWA, Android)** | ✅ Implemented (Phase A) |
-| 11 | **CarSaathi help: car problems in the owner's words, safety first, reports to the field-issue investigator** | ✅ Implemented (Phase B) |
-| 12 | **CarSaathi car health and running costs: OBD-II over Bluetooth, fault codes in plain words, real mileage, cost per km** | ✅ Implemented (Phase C) |
-| 13 | **CarSaathi notifications and service booking: reminder emails, push to phones and browsers, workshops answer through a private link** | ✅ Implemented (Phase D) |
+---
 
-**Phase 1 – measured AI quality** (new): hybrid BM25 + vector retrieval, off-topic refusal before
+## 📌 Overview
+
+An AI-assisted engineering platform for automotive software teams, built on a shared **RAG core** (local vector
+store, pluggable LLM, citations, audit, human review) with **one module per case study**: AUTOSAR HLD analysis,
+functional safety (HARA), cybersecurity (TARA), UDS diagnostics, secure code review, SBOM and OTA security, ADAS
+virtual validation, release readiness with an engineering agent, and an agentic field-issue investigator.
+
+**Stages 1 to 5** built the core and the first five modules, then hardened them (API tokens and RBAC,
+tamper-evident audit, observability, migrations, backup and restore, cross-module traceability). **Phases 1 to 6**
+added measured AI quality, OTA and R155/R156 evidence, ADAS software-in-the-loop validation, agentic workflows with
+enterprise integration and the field-issue investigator. **Phases A to D** added **CarSaathi**, a separate product for
+car owners: garage and papers, help with car problems, car health and running costs over OBD-II, and notifications
+with service booking.
+
+> AI output is advisory. Nothing is used for design approval, compliance or release
+> without qualified human review. The platform enforces this in the workflow (see *Design decisions*).
+
+---
+
+## ✅ What's built
+
+| # | Module | Built in |
+|---|--------|----------|
+| 1 | 📄 **AUTOSAR HLD Document Analysis** | Stage 1 |
+| 2 | 🛡️ **Functional Safety HARA & safety requirements** | Stage 2 |
+| 3 | 🔐 **Cybersecurity TARA** | Stage 2 |
+| 4 | 🩺 **UDS diagnostics & test generation** | Stage 3 |
+| 5 | 🧑‍💻 **Secure code debugging & review** | Stage 4 |
+| — | 🔑 **Security, operations and traceability** *(tokens + RBAC, tamper-evident audit, metrics, backup/restore)* | Stage 5 |
+| — | 📏 **Measured AI quality** *(hybrid retrieval, refusal gate, 79-question evaluation as a CI gate)* | Phase 1 |
+| 6 | 📦 **Vulnerability monitoring & OTA update security** | Phase 2 |
+| 7 | 🚦 **ADAS virtual validation** *(AEB, model- and software-in-the-loop)* | Phase 4 |
+| 8 | ✅ **Release readiness, engineering agent and enterprise integration** | Phase 5 |
+| 9 | 🕵️ **Field-issue investigator** *(agentic root-cause analysis of customer complaints, own case study)* | Phase 6 |
+| 10 | 🚘 **CarSaathi: the car-owner app** *(garage, papers, reminders, family sharing; web, PWA, Android)* | Phase A |
+| 11 | 🆘 **CarSaathi help** *(car problems in the owner's words, safety first, reports to the field-issue investigator)* | Phase B |
+| 12 | 🔋 **CarSaathi car health and running costs** *(OBD-II over Bluetooth, fault codes in plain words, real mileage, cost per km)* | Phase C |
+| 13 | 🔔 **CarSaathi notifications and service booking** *(reminder emails, push to phones and browsers, workshops answer through a private link)* | Phase D |
+
+### 🆕 Highlights by phase
+
+**Phase 1 – measured AI quality**: hybrid BM25 + vector retrieval, off-topic refusal before
 the LLM is called, duplicate-version handling, citation support checks, LLM fallback, and a
 79-question evaluation that runs locally, on the *AI Quality* page and as a CI gate.
 On the offline setup, overall accuracy went from **46.8% to 79.7%** and off-topic questions refused
@@ -28,7 +67,7 @@ from **0% to 100%** (details: [docs/PHASE1_AI_QUALITY.md](docs/PHASE1_AI_QUALITY
 [eval/results/REPORT.md](eval/results/REPORT.md)). Live demo deployment:
 [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md).
 
-**Phase 2 – OTA update security and R155/R156 evidence** (new): CycloneDX SBOMs per ECU matched
+**Phase 2 – OTA update security and R155/R156 evidence**: CycloneDX SBOMs per ECU matched
 against an OSV advisory feed (CVSS computed from the vector, VEX triage with four-eyes, exploitable
 findings flag the ECU's TARA threats, CycloneDX VEX export); signed OTA packages (ECDSA P-256)
 verified by 12 checks including anti-rollback, replay, RXSWIN and SBOM delta, released only by a
@@ -36,7 +75,7 @@ second person, with an attack self-test that catches **17/17** tampering scenari
 evidence pack organised by the UN R155 Annex 5 threat groups. Details:
 [docs/PHASE2_OTA_CYBERSECURITY.md](docs/PHASE2_OTA_CYBERSECURITY.md).
 
-**Phase 4 – ADAS virtual validation with software-in-the-loop** (new): an Autonomous Emergency
+**Phase 4 – ADAS virtual validation with software-in-the-loop**: an Autonomous Emergency
 Braking function as a Python reference model **and** production-style C code (0 findings from the
 platform's own analyzer), tested in a closed-loop simulation on 52 Euro NCAP-style and SOTIF
 scenarios against 15 machine-checkable requirements. The C code is compiled and run in the loop,
@@ -47,7 +86,7 @@ reviewer; scenarios export to **ASAM OpenSCENARIO 1.1**; a release needs a secon
 SIL evidence, and changing a requirement makes the release suspect. Details:
 [docs/PHASE4_ADAS_VIRTUAL_VALIDATION.md](docs/PHASE4_ADAS_VIRTUAL_VALIDATION.md).
 
-**Phase 5 – agentic engineering workflows and enterprise integration** (new): one **GO / NO-GO release
+**Phase 5 – agentic engineering workflows and enterprise integration**: one **GO / NO-GO release
 readiness** view across all disciplines (eleven checks; twelve with Phase 6), with an owner and an action for every blocker (also as a CI
 gate); an **engineering agent** that turns a goal into a plan (rule playbooks, or an LLM choosing from the same
 tool registry), runs read steps on its own and **stops for a person before every write**, which then runs under
@@ -58,7 +97,7 @@ waiting runs by deterministic replay. Integration: **signed webhooks** fed from 
 **MCP server** so AI assistants can use the platform with a user's own permissions, and hardened **Kubernetes**
 manifests. Details: [docs/PHASE5_AGENTIC_INTEGRATION.md](docs/PHASE5_AGENTIC_INTEGRATION.md).
 
-**Phase 6 – field-issue investigator** (new, own case study): when customers complain that the car *braked for no
+**Phase 6 – field-issue investigator** (own case study): when customers complain that the car *braked for no
 reason*, the agent investigates on its own as soon as the complaint arrives. It groups complaints by symptom and software
 build, **replays each vehicle recording bit-exactly on the field build's compiled C code**, rebuilds the situation as a
 closed-loop scenario (retrying variations until it matches), and finds the root cause by differential replay: a coding
@@ -70,7 +109,7 @@ the verification campaign's release and the closure stay four-eyes. Output: tick
 calibration and a complete **8D report**. Measured on 27 labelled cases (synthetic): root cause 27/27, no false defects
 (CI gate). Details: [docs/PHASE6_FIELD_ISSUE_INVESTIGATOR.md](docs/PHASE6_FIELD_ISSUE_INVESTIGATOR.md).
 
-**Phase A – CarSaathi, the car-owner app** (new): a separate product for the people who drive the cars. Owners sign in with
+**Phase A – CarSaathi, the car-owner app**: a separate product for the people who drive the cars. Owners sign in with
 an emailed code (no password), keep their cars under their number plates, photograph their RC, insurance and PUC into a
 document vault that tracks expiry, and get service reminders by date, by kilometres or both. A car can be shared with family
 as owner or driver; a one-tap demo gives every visitor a private sandbox. Mobile-first React app, installable as a PWA, and
@@ -78,7 +117,7 @@ an **Android app built by GitHub Actions** (Capacitor wrapper around the live si
 FastAPI with **PostgreSQL** (Neon) on Render. Hashed codes and tokens, object-level access checks, content-typed uploads,
 strict CSP, DPDP export and erasure. Details: [docs/PHASE_A_OWNER_APP.md](docs/PHASE_A_OWNER_APP.md).
 
-**Phase B – help with car problems** (new): owners describe the problem in their own words, in English or Hinglish
+**Phase B – help with car problems**: owners describe the problem in their own words, in English or Hinglish
 ("bluetooth connect nahi ho raha", "flyover pe achanak brake lag gaya"). A **safety check runs first** (brakes, smoke,
 fuel smell, steering, overheating, a stuck accelerator: what to do now, with 112, the car's roadside number and NHAI 1033),
 then a search over **26 step-by-step guides** (Bluetooth and calls, music, Android Auto and CarPlay, screen, cameras,
@@ -89,7 +128,7 @@ investigator**, where it joins the dealer complaints for that build and starts t
 labelled descriptions: right guide first for 90.3% of an untouched held-out set (top 3: 100%), every urgent description
 gets its safety card, no false alarms (CI gate). Details: [docs/PHASE_B_OWNER_HELP.md](docs/PHASE_B_OWNER_HELP.md).
 
-**Phase C – car health and running costs** (new): a **₹500 Bluetooth OBD-II adapter** in the port under the dashboard,
+**Phase C – car health and running costs**: a **₹500 Bluetooth OBD-II adapter** in the port under the dashboard,
 and the phone reads the car's own diagnostics: engine light, stored, pending and permanent fault codes, battery and
 charging voltage, coolant temperature. The phone only relays twelve read-only ELM327 commands; the **server decodes** the
 raw answers (CAN multi-frame, older protocols, echo, several control units) and explains **95 common fault codes in plain
@@ -99,7 +138,7 @@ cost per km, spend by month and kind of cost (CSV export) and flags a mileage dr
 so km-based reminders get a date. One status per car, Good / Check soon / Needs attention, lists every reason with a next
 step. Details: [docs/PHASE_C_CAR_HEALTH_COSTS.md](docs/PHASE_C_CAR_HEALTH_COSTS.md).
 
-**Phase D – notifications and service booking** (new): a **daily run** (started at 9:00 IST by GitHub Actions, so a
+**Phase D – notifications and service booking**: a **daily run** (started at 9:00 IST by GitHub Actions, so a
 sleeping free instance still works) tells each person, **once per stage**, about papers expiring (30, 7 and 1 days, on the
 day, then weekly), services due by date or by the day the km will be reached, red health checks and booking updates. It
 goes to an **in-app inbox**, a daily **email digest** with one-click unsubscribe, and **Web Push** to phones and browsers,
@@ -109,10 +148,9 @@ the workshop answers on a **private link with no account** (a 192-bit token kept
 database): confirm or offer a time, estimate, received, ready. When the service is done, the bill lands in Costs and the
 reminders move to their next date and km. Details: [docs/PHASE_D_NOTIFICATIONS_BOOKING.md](docs/PHASE_D_NOTIFICATIONS_BOOKING.md).
 
-> AI output is advisory. Nothing is used for design approval, compliance or release
-> without qualified human review. The platform enforces this in the workflow (see *Design decisions*).
+---
 
-## What the HLD module does
+## 📄 What the HLD module does
 
 - **Controlled ingestion** of PDF / Markdown / text HLDs: type + size validation, SHA-256 de-duplication, version labels, `approved`/`draft` status, optional OCR for scanned pages.
 - **Table-aware PDF parsing**: port tables stay attached to the right section (PyMuPDF), so extraction from a PDF equals extraction from the source Markdown (covered by tests).
@@ -123,7 +161,9 @@ reminders move to their next date and km. Details: [docs/PHASE_D_NOTIFICATIONS_B
 - **Revision comparison** (added/removed/changed components, interfaces, ports and which issues were resolved or introduced).
 - **Export** to JSON / CSV, **audit log** of every action, **project isolation** (one vector collection per project).
 
-## What the HARA module does (Functional Safety)
+---
+
+## 🛡️ What the HARA module does (Functional Safety)
 
 Pipeline: **item definition → hazard suggestions → hazardous events → guided S/E/C → deterministic ASIL → safety goals → FSR/TSR drafts → allocation + verification → traceability, completeness, report.**
 
@@ -136,7 +176,9 @@ Pipeline: **item definition → hazard suggestions → hazardous events → guid
 - **Completeness**: an 11-point checklist plus a *traceability completeness* percentage over mandatory links; **trace matrix**; Markdown/JSON/CSV **report with approval evidence**.
 - **Four-eyes approval** and a **revision history** (who changed what, when) on every record.
 
-## What the TARA module does (Cybersecurity)
+---
+
+## 🔐 What the TARA module does (Cybersecurity)
 
 Pipeline: **architecture → assets → attack surface / trust boundaries → threat scenarios → impact + attack potential → risk value → treatment → cybersecurity goals → controls/requirements → coverage checklist → traceability.**
 
@@ -153,7 +195,9 @@ Pipeline: **architecture → assets → attack surface / trust boundaries → th
 
 The ASIL table, the attack-potential values, the feasibility thresholds and the risk matrix are implemented as **explicit, versioned example rule sets** (`example-additive-v1`, `example-attack-potential-v1`). They follow the structure of the published methods but you must **check them against your licensed ISO 26262 / ISO/SAE 21434 copy and your organisation's approved method** and change the tables in `rules.py` if they differ. The hazard and threat libraries are **synthetic training data**, not real project knowledge.
 
-## What the UDS module does (Diagnostics)
+---
+
+## 🩺 What the UDS module does (Diagnostics)
 
 Pipeline: **diagnostic spec → consistency checks → response oracle → request validation → test generation → review → coverage → simulator → Python/CAPL export.**
 
@@ -170,7 +214,9 @@ Pipeline: **diagnostic spec → consistency checks → response oracle → reque
 
 **What this does not prove:** the simulator shares the oracle with the generator, so passing tests show that the suite and the exported code are consistent and can detect deviations, **not that the specification or the oracle rules are correct**. Verify the oracle's check order and NRC choices against your OEM diagnostic specification (ISO 14229 leaves some choices to the OEM). The CAPL file and the `SocketCanEcu` adapter were **not compiled/run against CANoe or a real bus** here.
 
-## What the code review module does (Secure code review)
+---
+
+## 🧑‍💻 What the code review module does (Secure code review)
 
 Pipeline: **C sources + static-analysis logs → rule analysis → corroboration → findings lifecycle → triage → verified fix proposals → gate / SARIF.**
 
@@ -185,7 +231,9 @@ Pipeline: **C sources + static-analysis logs → rule analysis → corroboration
 
 **Honest scope:** this is a heuristic analyzer without a compiler front end, type information or data-flow engine, so it produces false positives and misses things a certified tool would catch. It is **not a MISRA compliance checker**: rule text is original, MISRA numbers are informational and must be verified against your licensed copy. Use it to complement, not replace, a qualified static analyzer and human review.
 
-## Security, operations and deployment (Stage 5)
+---
+
+## 🔑 Security, operations and deployment (Stage 5)
 
 ### Authentication and access control
 `AUTH_MODE=off` (the default) is a **development mode**: the `X-User` header is trusted, so anybody can claim any identity, and there is no access control. **Use `AUTH_MODE=enforced` for anything shared.** In that mode:
@@ -218,7 +266,9 @@ One graph links hazards, events, goals, requirements, threats, tests, code findi
 - **RBAC is only as strong as its deployment**: whoever has file access to the data directory or the database can bypass it. The audit chain makes tampering detectable, not impossible.
 - **Rule sets, libraries and the UDS oracle still need domain review** (Stages 2-4). The default `mock` LLM is not a language model.
 
-## Architecture
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
@@ -276,7 +326,9 @@ eval/                  labelled question set, extra evaluation documents, saved 
 render.yaml            Render Blueprint (one free web service; scripts/render_start.sh)
 ```
 
-## Quick start
+---
+
+## 1. Quick start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -317,7 +369,9 @@ python scripts/mcp_server.py         # MCP server for AI assistants (AEAI_API_UR
 python scripts/release_gate.py --project bcm-demo --api http://localhost:8000   # exit 1 on NO-GO
 ```
 
-## Using a real LLM and real embeddings
+---
+
+## 2. Using a real LLM and real embeddings
 
 The default `mock` LLM is an extractive stand-in so the whole pipeline runs offline and in CI.
 For real answers set in `.env`:
@@ -338,7 +392,9 @@ EMBED_BACKEND=sentence-transformers  EMBED_MODEL=BAAI/bge-small-en-v1.5  VECTOR_
 After changing the embedding model, re-ingest documents (vectors from different models are not comparable).
 With sentence-transformers the refusal threshold defaults to 0.30; tune `MIN_SCORE` on your own questions.
 
-## Design decisions (and why)
+---
+
+## 🧭 Design decisions (and why)
 
 1. **Rules first, LLM second, for extraction.** Ports, directions and interfaces feed traceability and consistency checks, so they must be deterministic and auditable. The LLM is used for Q&A and as an opt-in fallback for documents that do not follow the naming taxonomy; its output is tagged `origin: llm` and always reviewed.
 2. **Refuse instead of hallucinate.** Retrieval below a similarity threshold, or an LLM reply of `INSUFFICIENT_EVIDENCE`, returns a refusal. Citation labels in the answer are validated against the retrieved evidence (`grounded` flag).
@@ -350,7 +406,9 @@ With sentence-transformers the refusal threshold defaults to 0.30; tune `MIN_SCO
 8. **UI ↔ API separation.** Streamlit only calls the REST API, so an enterprise portal or CI job can reuse the same backend.
 9. **Section-aware chunking** with breadcrumbs (`3 Software Components > 3.1 SWC_X`) so retrieved chunks carry their architectural context and citations point to a real section and page.
 
-## Risk controls (from the case study)
+---
+
+## ⚠️ Risk controls (from the case study)
 
 | Risk | Control in this codebase |
 |---|---|
@@ -359,14 +417,18 @@ With sentence-transformers the refusal threshold defaults to 0.30; tune `MIN_SCO
 | Unauthorized access across programs | Per-project collections, API-token authentication and per-project RBAC (`AUTH_MODE=enforced`); non-members get 404 |
 | Outdated document versions | Version labels, approved-only search, checksum de-duplication |
 
-## Testing
+---
+
+## 🧪 Testing
 
 `python -m pytest -q` runs 670 tests, and `npm test` in `owner-app/` runs 7 Node tests (the Bluetooth driver and the Android app's reminder schedule). Phase D: Web Push encryption byte for byte against RFC 8291's worked example and decrypted by an independent library, VAPID signatures, push endpoints limited to known push services, each notification once per stage even when the daily run repeats, the email digest with escaping and one-click unsubscribe, no email for demo accounts, pushes to a stand-in push service with summaries and forgotten subscriptions, the phone's schedule, the run token, the booking flow from request to bill in Costs and reminders rolled forward, an offered time accepted, access and order rules, the workshop link (hashed, expiring, read-only after the end, no account data), the calendar file, export and erasure, and the migration of a Phase C database. Phase C: full-to-full mileage with part fills, km per day and predicted reminder dates against hand calculations, price, quantity and odometer-order limits, the OBD-II decoder on recorded CAN, ISO 9141, echo-on and two-unit answers, the fault-code dictionary's integrity, battery and coolant thresholds, the status rules, receipts served sandboxed, a formula-safe CSV, permissions, export and erasure, and the migration of a Phase B database. Phase B: every guide and light is a valid decision graph (broken ones rejected), the search on Hinglish, typos and abbreviations, the car's fuel, safety cards first and no false alarms, the LLM picker limited to existing guides with personal data removed, the labelled sets' gates, help requests rebuilt from the guide (no client-supplied facts), privacy of requests and photos, reports with consent and an exact preview, all 64 report texts read correctly by the Phase 6 complaint rules, dry run, live delivery with retries to a stand-in server, anonymous outcome statistics, export and erasure, and the migration of a Phase A database. Phase A: sign-in codes (hashed, expiry, five tries, enumeration-safe answers, rate limits behind a proxy), email delivery (console, SMTP, Brevo API), hashed and revocable sessions, the demo sandbox, car validation, 13 cross-account access probes, owner and driver rights, invitations, content-typed uploads and size limits, reminders by date and km with repeats, export and erasure, security headers, web app routing, the Android download and the packaging files; the database tests also run on PostgreSQL in CI. Phase 6: recording format and hostile inputs, round trip and bit-exact replay, phantom vs late real object, complaint text rules (including mixed Hindi-English) and a validated LLM reading, the build registry, every root-cause class (coding defects on the compiled C code, the responsible calibration parameter, wrong software version detection, a justified change not reverted), latency estimation and retries, fix search with margin and regression, no unsafe sensor mitigation, rollback containment, the hazard proposal, the agent's two checkpoints, four-eyes from scenario approval to closure, automatic re-investigation, readiness RR12, RBAC with enforced tokens, the MCP tool and the evaluation gate. Phase 5: readiness (empty project, ADAS release and change, tampered audit log), goal routing, a tool registry without approval tools, runs that pause, survive a restart and resume under the confirming person's name, four-eyes on agent-produced work, the step budget, an LLM planner with a scripted model (blocked tools, prompt injection inside data, replay without re-asking), webhook SSRF policy, signatures, live delivery with retries and dead letter, dry run, Jira against a local fake, ReqIF against the OMG XSD and an independent parser with change detection and hostile inputs, the MCP server over raw JSON-RPC and with the official SDK, the release-gate CLI and RBAC with enforced tokens. Phase 4: the AEB model's behaviours and formulas against hand calculations, deterministic simulation, the Euro NCAP grid values, every requirement check, plain-language parsing, scenario validation, boundary-value analysis, LLM guardrails, OpenSCENARIO/OpenDRIVE schema validity, the firmware's code-review gate and strict compile, SIL build caching and layout check, back-to-back over every time step, the exact mutant kill set, calibration what-ifs, CLI exit codes, and the release workflow with four-eyes, stale evidence and change impact. Phase 2: version ordering and OSV ranges, CVSS against published scores, SBOM/feed validation, exact ground-truth matching with boundary cases, triage with four-eyes and VEX, automatic resolution, every OTA attack, unsafe archives, key and release rules, revocation, safety-impact gating, R155 mapping, evidence pack, API, CLI and isolated PDF parsing. Phase 1: tokenizer and BM25 ranking, coverage gate (off-topic refused, in-domain answered), duplicate-version collapse, citation support, semantic rescue rules, LLM outage fallback, hosted-LLM-without-key fallback, `.env` precedence, reranker, settings validation, question-set integrity and an evaluation smoke run. Stage 1:  chunking, both vector backends, extraction (MD and PDF), every consistency rule on planted defects, impact analysis, revision diff, API flow (upload validation, Q&A, refusal, draft gating, project isolation, review workflow, audit, delete). Stage 2: ASIL corner cases, requirement-quality rules, four-eyes enforcement, approval gates, idempotent generation, change-impact suspect propagation, allocation checks against the linked HLD, HARA↔TARA safety-link consistency, coverage checklist and N/A flow, stale-library detection, CSV/HLD imports, reports, history and project isolation. Stage 3: spec normalisation and extraction (golden file), spec consistency rules, oracle behaviour per service (check order, security flow, S3, ranges, suppress bit), deterministic generation with oracle-consistency check, defect detection for every injected fault, exported bundle executed under pytest, spec-change suspect propagation, requirement links across modules, coverage and NRC coverage. Stage 4: every rule with a positive case and a false-positive guard, masking of comments/strings, fuzzing and performance, fingerprint stability, cppcheck/SARIF/text parsers and XML-entity rejection, verified fixes (including a patch that must be rejected), findings lifecycle (fixed/reopened/line shifts/stale logs), four-eyes triage, LLM guardrails (fabricated evidence dropped, redaction, external-backend gate), HLD/HARA enrichment, quality gate, SARIF, CLI exit codes. Stage 5: route classification table and an OpenAPI-wide deny-by-default check, token lifecycle (rotate, disable, expire, only a hash stored), the role matrix, non-member 404s, token-bound four-eyes (spoofed `X-User` fails), failed-login lockout and rate limits, streamed-body size limit, headers and generic 500s, audit-chain tamper/deletion/injection detection and concurrency, low-cardinality metrics, log hygiene (no tokens), migration of a Stage-4 database, backup/restore round trip and hostile archives (traversal, symlink, tampering), reindex, readiness, the management CLI, and cross-module trace and re-review worklist.
 
 **Verified in development:** the full automated suite, plus the Streamlit UI driven headlessly (Streamlit `AppTest` and a headless browser) against a live API. The AEB C code was compiled and run in the loop with GCC 13 on Linux (x86-64); not with an ECU cross-compiler, and not on macOS or Windows here. The MCP server was exercised with the official MCP Python SDK client; the ReqIF export was validated against the OMG ReqIF 1.2 XSD; the Kubernetes manifests were validated with kubeconform (strict) and a kustomize build.
 **Not verified here:** a real LLM (Ollama/vLLM), sentence-transformers embeddings, and the Docker build. Run these once on your machine before a demo.
 
-## Known limitations
+---
+
+## 🚧 Known limitations
 
 - Heading detection in PDFs is text-pattern based (numbered/`#` headings); documents with unusual layouts may need a taxonomy tweak in `Taxonomy` (`extractor.py`).
 - Diagrams inside PDFs are not interpreted (only text/tables/OCR).
@@ -384,7 +446,9 @@ With sentence-transformers the refusal threshold defaults to 0.30; tune `MIN_SCO
 - CarSaathi (Phase A): the Android APK is built by GitHub Actions and was not built in the development sandbox (no Android SDK; the Capacitor project generation and branding script were run); email delivery was tested against fakes of Brevo and SMTP; rate limits are per instance.
 - ADAS validation (Phase 4) uses a one-dimensional longitudinal simulation with simplified brake and sensor models; it is a regression and comparison harness for control logic, not a replacement for vehicle-dynamics simulation, HIL or track tests. SIL runs on the development compiler, not the ECU toolchain.
 
-## Roadmap
+---
+
+## 📍 Project status and roadmap
 
 - [x] Stage 1: shared core + HLD module
 - [x] Stage 2: HARA (deterministic S/E/C→ASIL, safety goals, FSR/TSR drafts, allocation, change impact) and TARA (assets, attack surface, threat library, risk, controls, coverage)
@@ -402,3 +466,7 @@ With sentence-transformers the refusal threshold defaults to 0.30; tune `MIN_SCO
 - [x] Phase C: CarSaathi car health and running costs — OBD-II over Bluetooth LE with server-side decoding, 95 fault codes in plain language, health status, fuel and charging log with full-to-full mileage, expenses, cost per km, predicted dates for km reminders
 - [x] Phase D: CarSaathi notifications and service booking — daily run with each notification once, inbox, email digest with one-click unsubscribe, Web Push from the RFCs, phone-scheduled reminders in the Android app, bookings from reminders, fault codes and help requests, a no-account workshop page on a private link, bill to Costs and reminders rolled forward
 - [ ] Next for owners: a workshop directory with ratings, online payment for services
+
+---
+
+<p align="center">Built with ☕ and 🧠 by <a href="https://github.com/NeerajGupta18">Neeraj Sudesh Gupta</a></p>
